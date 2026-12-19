@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Security &amp; Trust — MarkFlow for Confluence Cloud</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="brand-mark">M↓</span> MarkFlow</a>
+      <nav>
+        <a href="index.html">Overview</a>
+        <a href="docs.html">Docs</a>
+        <a class="active" href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Security &amp; Trust Center</h1>
+    <p class="meta">Last updated: December 19, 2026 · Published by SMHG</p>
+
+    <div class="callout callout-green">
+      <strong>Runs on Atlassian Eligible:</strong> MarkFlow operates exclusively inside Atlassian's Forge serverless platform with <strong>zero external egress</strong>, zero third-party subprocessors, and zero vendor-managed servers.
+    </div>
+
+    <h2>Architecture Overview</h2>
+    <ul>
+      <li><strong>Hosting &amp; Compute:</strong> Atlassian Forge runtime (<code>nodejs24.x</code>, <code>arm64</code>).</li>
+      <li><strong>Data Storage:</strong> Atlassian Forge Key-Value Store (<code>@forge/kvs</code>), tenant-isolated per Confluence Cloud installation and aligned with Atlassian Cloud data residency.</li>
+      <li><strong>Encryption:</strong> Managed by Atlassian—TLS 1.2+ in transit and AES-256 at rest within Atlassian Cloud infrastructure.</li>
+      <li><strong>External Egress:</strong> <strong>None.</strong> <code>permissions.external</code> is omitted from <code>manifest.yml</code> and enforced by automated CI checks on every build.</li>
+      <li><strong>Frontend Assets:</strong> All scripts, stylesheets, KaTeX fonts, Highlight.js grammars, and Mermaid libraries are bundled locally inside the app—zero Google Fonts or external CDNs.</li>
+    </ul>
+
+    <h2>Least-Privilege Scope Justification</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Confluence Scope</th>
+          <th>Why It Is Required</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>read:page:confluence</code></td>
+          <td>Reads the current page's Atlassian Document Format body only when a user clicks <strong>Export Page .md</strong>.</td>
+        </tr>
+        <tr>
+          <td><code>read:attachment:confluence</code></td>
+          <td>Lists and downloads <code>.md</code> and image attachments on the current page when rendering linked Markdown or relative image references.</td>
+        </tr>
+        <tr>
+          <td><code>storage:app</code></td>
+          <td>Stores and retrieves Markdown authored inside the MarkFlow editor in tenant-isolated Atlassian Forge KVS storage.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Application Hardening</h2>
+    <ul>
+      <li><strong>XSS Defense:</strong> All rendered HTML and SVG output passes through <code>DOMPurify</code> in a single audited boundary component, blocking <code>&lt;script&gt;</code>, <code>&lt;iframe&gt;</code>, <code>&lt;object&gt;</code>, <code>&lt;embed&gt;</code>, inline event handlers (<code>onerror</code>, <code>onload</code>, <code>onclick</code>), and <code>javascript:</code> / <code>vbscript:</code> URLs.</li>
+      <li><strong>Mermaid Strict Mode:</strong> Runs with <code>securityLevel: 'strict'</code>, <code>htmlLabels: false</code> (native SVG text labels), and <code>suppressErrorRendering: true</code>.</li>
+      <li><strong>Content Security Policy (CSP):</strong> Only <code>permissions.content.styles: ['unsafe-inline']</code> is enabled (required for Mermaid SVG styling and KaTeX equation layout); <code>unsafe-inline</code> and <code>unsafe-eval</code> scripts remain strictly disabled.</li>
+      <li><strong>Automated Verification:</strong> Strict TypeScript, ESLint rules banning <code>eval()</code> and external <code>fetch()</code>, property-based parser fuzzing (<code>fast-check</code>), manifest zero-egress scanning, and real-browser Playwright CSP/network assertions.</li>
+    </ul>
+
+    <h2>Vulnerability Reporting</h2>
+    <p>Report security concerns privately to <a href="mailto:jordanstampfli@gmail.com">jordanstampfli@gmail.com</a> with the subject <code>[MarkFlow Security]</code>. We acknowledge reports within 2 business days.</p>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 SMHG · MarkFlow for Confluence Cloud</span>
+      <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="security.html">Security</a> · <a href="support.html">Support</a></span>
+    </div>
+  </footer>
+</body>
+</html>

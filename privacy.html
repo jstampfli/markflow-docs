@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — MarkFlow for Confluence Cloud</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="brand-mark">M↓</span> MarkFlow</a>
+      <nav>
+        <a href="index.html">Overview</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a class="active" href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective date: December 19, 2026 · Data Controller / Vendor: SMHG</p>
+
+    <p>This Privacy Policy explains how <strong>SMHG</strong> handles information in connection with <strong>MarkFlow: Markdown, Mermaid &amp; AI Docs</strong> for Atlassian Confluence Cloud (the "App").</p>
+
+    <h2>1. Zero External Data Collection</h2>
+    <p>MarkFlow is built on Atlassian Forge under the <strong>Runs on Atlassian</strong> architecture. We do <strong>not</strong> operate external servers, databases, analytics trackers, cookies, or telemetry endpoints. All App execution and storage occur exclusively within Atlassian Cloud.</p>
+
+    <h2>2. Data Processed Inside Your Atlassian Tenant</h2>
+    <ul>
+      <li><strong>Markdown Content:</strong> Text you author or paste into a MarkFlow macro is stored inside Atlassian Forge Key-Value Store (<code>@forge/kvs</code>) isolated to your Confluence Cloud tenant.</li>
+      <li><strong>Page &amp; Attachment Access:</strong> When requested by a Confluence user, MarkFlow reads page ADF bodies (for Export Page <code>.md</code>) and page attachments (for linked <code>.md</code> files and relative images) solely to render them inside your browser session.</li>
+      <li><strong>Personal Data:</strong> MarkFlow does not collect names, email addresses, IP addresses, or usage profiles on any SMHG server. Atlassian handles billing, licensing, and installation metadata under Atlassian's Privacy Policy.</li>
+    </ul>
+
+    <h2>3. Subprocessors &amp; Data Sharing</h2>
+    <p>SMHG does not sell, rent, or share customer data with third parties. The sole infrastructure provider hosting and processing App data is <strong>Atlassian Pty Ltd</strong> (via Atlassian Forge).</p>
+
+    <h2>4. Data Residency, Security &amp; Retention</h2>
+    <p>Data residency and encryption (TLS 1.2+ in transit, AES-256 at rest) are managed by Atlassian Forge according to your Confluence Cloud site settings. Macro content persists inside your Atlassian tenant until deleted by a user or until the App is uninstalled, after which Atlassian manages Forge storage lifecycle deletion.</p>
+
+    <h2>5. GDPR, CCPA &amp; Contact</h2>
+    <p>Because SMHG stores no customer data outside your Confluence Cloud tenant, you may access, export, modify, or delete all MarkFlow content directly inside Confluence at any time. For privacy inquiries, contact <a href="mailto:jordanstampfli@gmail.com">jordanstampfli@gmail.com</a>.</p>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 SMHG · MarkFlow for Confluence Cloud</span>
+      <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="security.html">Security</a> · <a href="support.html">Support</a></span>
+    </div>
+  </footer>
+</body>
+</html>

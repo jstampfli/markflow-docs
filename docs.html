@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentation — MarkFlow for Confluence Cloud</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="brand-mark">M↓</span> MarkFlow</a>
+      <nav>
+        <a href="index.html">Overview</a>
+        <a class="active" href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>MarkFlow User Documentation</h1>
+    <p class="meta">Last updated: December 19, 2026 · App version 2.x (Atlassian Forge, Runs on Atlassian)</p>
+
+    <h2>1. Quickstart</h2>
+    <ol>
+      <li>Open any Confluence Cloud page and click <strong>Edit</strong>.</li>
+      <li>Type <code>/MarkFlow</code> and press Enter to insert <strong>MarkFlow Markdown &amp; Mermaid</strong>.</li>
+      <li>Paste Markdown (or type directly) in the split-pane editor on the left.</li>
+      <li>Optionally click <strong>Clean AI Paste</strong> if pasting raw output from Claude, ChatGPT, or Gemini.</li>
+      <li>Click <strong>Save to Confluence</strong> and publish the page.</li>
+    </ol>
+
+    <h2>2. Supported Features</h2>
+    <ul>
+      <li><strong>GitHub-Flavored Markdown (GFM):</strong> H1–H6 headings, tables, nested lists, task lists (<code>- [x]</code>), strikethrough, inline code, links, and horizontal rules.</li>
+      <li><strong>All 5 GitHub-Style Callouts:</strong> <code>&gt; [!NOTE]</code>, <code>&gt; [!TIP]</code>, <code>&gt; [!IMPORTANT]</code>, <code>&gt; [!WARNING]</code>, and <code>&gt; [!CAUTION]</code>.</li>
+      <li><strong>Embedded Mermaid Diagrams:</strong> <code>flowchart</code>, <code>sequenceDiagram</code>, <code>erDiagram</code>, <code>classDiagram</code>, <code>stateDiagram</code>, <code>gantt</code>, etc. Rendered as native SVG with 50%–250% zoom, fullscreen modal, Copy SVG, Download SVG, and isolated syntax-error cards.</li>
+      <li><strong>Syntax-Highlighted Code Blocks:</strong> Bundled Highlight.js covering Bash, CSS, Diff, Dockerfile, Go, Java, JavaScript, JSON, Markdown, Plaintext, Python, Rust, SQL, TypeScript, XML/HTML, and YAML. Configurable Light/Dark/Auto theme and auto-collapse threshold (default: 25 lines).</li>
+      <li><strong>KaTeX Math:</strong> Inline (<code>$a + b = c$</code>) and display (<code>$$...$$</code>) equations, while keeping currency amounts like <code>$0.99/user</code> untouched.</li>
+      <li><strong>Auto TOC &amp; Deterministic Anchor Links:</strong> Duplicate headings generate unique slugs (<code>#setup</code>, <code>#setup-1</code>) so internal jump links always resolve.</li>
+      <li><strong>Page Export:</strong> Native Confluence PDF/Word export uses Forge <code>adfExport</code>. The viewer toolbar also includes 1-click <strong>Export Page .md</strong>.</li>
+    </ul>
+
+    <h2>3. Linking <code>.md</code> &amp; Image Attachments</h2>
+    <p>MarkFlow supports relative image resolution in <strong>both</strong> <em>Write / Paste</em> and <em>.md Attachment</em> modes with zero external network calls:</p>
+    <ol>
+      <li>Upload your <code>README.md</code> and/or image files (<code>.png</code>, <code>.jpg</code>, <code>.gif</code>, <code>.webp</code>, <code>.svg</code>) as attachments on the Confluence page.</li>
+      <li>Reference images with relative paths such as <code>![Architecture](./architecture.svg)</code> or <code>![Flow](images/flow.png)</code>.</li>
+      <li>MarkFlow matches attachments by filename or case-insensitive basename (up to 15 images per macro, 1.5 MB max per image, 512 KB max per <code>.md</code> file).</li>
+    </ol>
+
+    <h2>4. Automation &amp; REST API Shorthand</h2>
+    <p>When creating MarkFlow macros programmatically via the Confluence REST API (for example from CI/CD or coding agents), you can pass a compact inline configuration:</p>
+    <pre><code>{
+  "markdown": "# Generated Spec\n\n```mermaid\nflowchart LR\n  A --&gt; B\n```"
+}</code></pre>
+    <p>For documents edited inside Confluence UI, MarkFlow stores Markdown up to 200 KB in tenant-isolated Atlassian Forge KVS storage.</p>
+
+    <h2>5. Frequently Asked Questions</h2>
+    <h3>Does any data leave our Atlassian Cloud site?</h3>
+    <p>No. MarkFlow declares zero external fetch permissions and qualifies for Atlassian's <strong>Runs on Atlassian</strong> program.</p>
+    <h3>Why did my relative image show a dashed warning badge?</h3>
+    <p>The referenced file isn't attached to that Confluence page yet (or exceeds the 1.5 MB per-image limit). Upload it as a page attachment and refresh.</p>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 SMHG · MarkFlow for Confluence Cloud</span>
+      <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="security.html">Security</a> · <a href="support.html">Support</a></span>
+    </div>
+  </footer>
+</body>
+</html>

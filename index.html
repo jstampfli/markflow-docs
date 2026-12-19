@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MarkFlow — Markdown, Mermaid &amp; AI Docs for Confluence Cloud</title>
+  <meta name="description" content="Zero-egress Atlassian Forge app for Confluence Cloud. Paste AI/LLM Markdown with live Mermaid diagrams, KaTeX math, collapsible code blocks, .md attachments, and PDF export." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="brand-mark">M↓</span> MarkFlow</a>
+      <nav>
+        <a class="active" href="index.html">Overview</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="pill">Zero External Egress · Runs on Atlassian</span>
+      <h1>Markdown, Mermaid &amp; AI Docs Built for Confluence Cloud</h1>
+      <p class="lead">
+        Paste specs straight from Claude, ChatGPT, or Gemini—or link attached <code>.md</code> files—with live Mermaid diagrams, KaTeX math, collapsible syntax-highlighted code, working <code>#anchor</code> links, and native PDF/Word export.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="docs.html">Read Documentation</a>
+        <a class="btn" href="security.html">Security &amp; Zero-Egress Proof</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="grid">
+      <div class="card">
+        <h3>Clean AI Paste</h3>
+        <p>1-click normalizer fixes smart quotes, CRLF endings, uppercase/aliased fences (<code>Mermaid</code>, <code>yml</code>, <code>sh</code>, <code>ts</code>), and unclosed trailing blocks.</p>
+      </div>
+      <div class="card">
+        <h3>Mermaid Zoom &amp; SVG Export</h3>
+        <p>Embedded <code>```mermaid</code> diagrams render as native SVG with auto-fit height, 50%–250% zoom, fullscreen modal, Copy SVG, Download SVG, and non-crashing error cards.</p>
+      </div>
+      <div class="card">
+        <h3>Runs on Atlassian (0 Egress)</h3>
+        <p>100% hosted on Atlassian Forge compute and KVS storage. Zero external servers, zero outbound network calls, zero third-party telemetry, zero InfoSec blockers.</p>
+      </div>
+      <div class="card">
+        <h3>.md &amp; Relative Image Attachments</h3>
+        <p>Attach Markdown and diagram files directly to a Confluence page. MarkFlow resolves relative paths like <code>./architecture.svg</code> automatically inside Confluence.</p>
+      </div>
+      <div class="card">
+        <h3>Collapsible Code &amp; KaTeX Math</h3>
+        <p>Bundled Highlight.js (16 languages, Light/Dark/Auto themes, copy button, auto-collapse) and bundled KaTeX equations with currency-safe parsing.</p>
+      </div>
+      <div class="card">
+        <h3>Native PDF / Word Export</h3>
+        <p>Full <code>adfExport</code> integration turns headings, tables, task lists, code blocks, and GitHub callouts into native Atlassian Document Format—plus 1-click Export Page <code>.md</code>.</p>
+      </div>
+    </div>
+
+    <h2>Transparent Pricing (Paid via Atlassian)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Confluence User Tier</th>
+          <th>Monthly List Price</th>
+          <th>Annual Billing (~17% Discount)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1–10 users</td><td><strong>Free ($0)</strong></td><td><strong>Free ($0)</strong></td></tr>
+        <tr><td>11–100 users</td><td>$0.99 / user / month</td><td>10 months for 12</td></tr>
+        <tr><td>101–250 users</td><td>$0.79 / user / month</td><td>10 months for 12</td></tr>
+        <tr><td>251–1,000 users</td><td>$0.55 / user / month</td><td>10 months for 12</td></tr>
+      </tbody>
+    </table>
+    <p class="meta">Built by <strong>SMHG</strong>. All billing and licensing are managed directly by Atlassian Marketplace.</p>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 SMHG · MarkFlow for Confluence Cloud</span>
+      <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="security.html">Security</a> · <a href="support.html">Support</a></span>
+    </div>
+  </footer>
+</body>
+</html>
